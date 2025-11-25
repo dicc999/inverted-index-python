@@ -1,5 +1,5 @@
 import re
-
+""" All hope abandon, ye who enter in! """
 def tokenize(text):
     word = ""
     for c in text.lower():
@@ -29,6 +29,7 @@ def highlight_text(text, pattern):
     def repl(m):
         return f"{ANSI_START}{m.group(0)}{ANSI_END}"
     return pattern.sub(repl, text)
+"""function ini menunjukkan teks. Dostoyevsky menunjukkan penderitaan. Kebetulan?"""
 def snippet_for_doc(text, match_spans, context=40):
     if not match_spans:
         return text[:200].replace("\n", " ")
@@ -50,7 +51,7 @@ def main():
         "Foxes are quick but dogs are loyal",
         "In computing, an inverted index maps terms to documents where they appear.",
         "Phrase search like 'quick brown' needs positional info to check adjacency.",
-        "Man ceased to be a wild animal the day he built the first wall.", #kalo notice, baguslah, berarti anda baca Zamyatin
+        "Man ceased to be a wild animal the day he built the first wall.",
         "Perfect happiness always looks the same, but perfect misery is unique."
         "Reason should govern dreams, not the other way around.",
         "There is no final revolution. Revolutions are infinite." 
@@ -87,6 +88,7 @@ def main():
                 snippet = snippet_for_doc(text, spans)
                 highlighted = highlight_text(snippet, regex)
                 print(f"[{doc_id}] {highlighted}")
+                """ For the brave. Read The Brothers Karamazov. """
         else:
             raw_phrase = " ".join(tokens)
             parts = [re.escape(t) for t in tokens]
